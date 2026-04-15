@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Store - Electronic Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="top-nav-bar border-bottom d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="py-2">
+                <a href="#" id="contactLink" class="top-link text-decoration-none">Contact us</a>
+            </div>
+            <div class="d-flex align-items-center h-100">
+                <a href="login.html" id="loginLink" class="top-link text-decoration-none me-4 py-2"><i class="bi bi-person me-1"></i> Sign in</a>
+                <div class="bg-light px-3 py-2 border-start" style="cursor: pointer; transition: background 0.2s;" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <a href="#" class="top-link text-decoration-none text-dark" style="font-weight: 600;">
+                        <i class="bi bi-cart me-1"></i> Cart (<span id="cartCount">0</span>)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header sticky-top bg-white border-bottom">
+        <div class="container d-lg-none">
+            <div class="d-flex align-items-center justify-content-between py-3">
+                <button class="navbar-toggler border-0 p-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+                    <i class="bi bi-list fs-1 text-dark"></i>
+                </button>
+                <a class="navbar-brand fw-bold fs-3 m-0" href="#">
+                    <span style="color: #24b9d7;">my</span><span style="color: #333;">store</span>
+                </a>
+                <div class="position-relative" style="cursor: pointer;" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <i class="bi bi-cart fs-2"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" style="font-size: 0.65rem; background-color: #24b9d7 !important;" id="cartCountMobile">0</span>
+                </div>
+            </div>
+            
+            <div class="pb-3">
+                <form id="searchFormMobileMain">
+                    <div class="input-group border-0 bg-light rounded-pill px-2">
+                        <input type="text" id="searchInputMobileMain" class="form-control border-0 shadow-none bg-transparent ps-3 py-2" placeholder="Search our catalog">
+                        <button class="btn border-0 py-0" type="submit"><i class="bi bi-search"></i></button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="collapse" id="mobileMenu">
+                <ul class="navbar-nav py-3 text-uppercase fw-bold main-nav-links border-top">
+                    <li class="nav-item border-bottom">
+                        <a class="nav-link py-3 category-filter active text-primary" href="#" data-category="all" data-bs-toggle="collapse" data-bs-target="#mobileMenu">All</a>
+                    </li>
+                    <li class="nav-item border-bottom">
+                        <a class="nav-link py-3 category-filter text-dark" href="#" data-category="Clothes" data-bs-toggle="collapse" data-bs-target="#mobileMenu">Clothes</a>
+                    </li>
+                    <li class="nav-item border-bottom">
+                        <a class="nav-link py-3 category-filter text-dark" href="#" data-category="Accessories" data-bs-toggle="collapse" data-bs-target="#mobileMenu">Accessories</a>
+                    </li>
+                    <li class="nav-item border-bottom">
+                        <a class="nav-link py-3 category-filter text-dark" href="#" data-category="Art" data-bs-toggle="collapse" data-bs-target="#mobileMenu">Art</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container d-none d-lg-block">
+            <nav class="navbar navbar-expand-lg navbar-light py-3">
+                <a class="navbar-brand fw-bold fs-3 brand-logo flex-shrink-0" href="#" style="letter-spacing: -0.5px;">
+                    <span style="color: #24b9d7;">my</span><span style="color: #333;">store</span></a>
+
+                <div class="collapse navbar-collapse d-flex justify-content-between ms-5">
+                    <ul class="navbar-nav gap-4 text-uppercase fw-bold main-nav-links">
+                        <li class="nav-item"><a class="nav-link category-filter active text-primary" href="#" data-category="all">All</a></li>
+                        <li class="nav-item"><a class="nav-link category-filter" href="#" data-category="Clothes">Clothes</a></li>
+                        <li class="nav-item"><a class="nav-link category-filter" href="#" data-category="Accessories">Accessories</a></li>
+                        <li class="nav-item"><a class="nav-link category-filter" href="#" data-category="Art">Art</a></li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        <form class="d-flex search-bar w-100 max-w-sm" id="searchForm">
+                            <div class="input-group border bg-white rounded-pill px-2">
+                                <input type="text" id="searchInput" class="form-control border-0 shadow-none bg-transparent ps-3 py-2" placeholder="Search catalog...">
+                                <button class="btn border-0" type="submit"><i class="bi bi-search"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section container my-3">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner rounded-3 overflow-hidden shadow-sm">
+                <div class="carousel-item active">
+                    <img src="thumb1.png" class="d-block w-100" alt="Hero Image 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="thumb2.png" class="d-block w-100" alt="Hero Image 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="thumb3.png" class="d-block w-100" alt="Hero Image 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-4 pb-2">
+        <div class="text-center">
+            <h2 class="fw-bold mb-3 section-title">POPULAR PRODUCTS</h2>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3" id="productGrid">
+        </div>
+        <div class="text-end mt-4">
+            <a href="#" id="allProductsLink" class="text-decoration-none text-muted fw-medium small">All products ></a>
+        </div>
+    </section>
+
+    <section class="container my-4 text-center">
+        <a href="#">
+            <img src="GAMBAR_DISKON.png" alt="Promo Diskon" class="img-fluid w-100 rounded-1 shadow-sm">
+        </a>
+    </section>
+
+    <section class="container my-5 px-3 px-md-0">
+        <div class="commitment-card">
+            <div class="p-4 p-md-5 text-center">
+                <h3 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1.5px; color: #333;">Our Commitment</h3>
+                <p class="text-muted mx-auto mb-0" style="max-width: 750px; line-height: 2; font-size: 0.95rem;">
+                    We are dedicated to providing the best electronic devices with top-notch quality and customer service.
+                    Explore our wide range of products tailored to meet your everyday technological needs, all backed by our
+                    comprehensive warranty and expert support.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="container my-4 opacity-25">
+
+    <section class="container my-4">
+        <div class="row align-items-center mx-1 mx-md-0 pt-3 pb-4">
+            <div class="col-4 col-md-6 text-start pe-2 pe-md-4">
+                <p class="text-dark mb-2 fw-bold" style="font-size: 0.95rem;">Get our latest news and special sales</p>
+                <p class="text-muted mb-0 d-none d-md-block" style="font-size: 0.85rem;">You may unsubscribe at any
+                    moment. For that purpose, please find our contact info in the legal notice.</p>
+            </div>
+            <div class="col-8 col-md-6 ps-2 ps-md-4">
+                <form class="d-flex w-100 subscribe-form justify-content-start justify-content-md-end">
+                    <div class="input-group border rounded-0 bg-white flex-nowrap" style="max-width: 450px;">
+                        <input type="email" class="form-control border-0 px-3 py-2 bg-transparent shadow-none rounded-0"
+                            style="font-size: 0.85rem;" placeholder="Your email address"
+                            aria-label="Your email address">
+                        <button class="btn text-white px-3 px-md-4 fw-bold text-uppercase rounded-0"
+                            style="background-color: #00c3d9; font-size: 0.8rem; letter-spacing: 0.5px;"
+                            type="submit">SUBSCRIBE</button>
+                    </div>
+                </form>
+                <p class="text-muted mt-2 d-block d-md-none mb-0" style="font-size: 0.7rem; line-height: 1.3;">You may
+                    unsubscribe at any moment. For that purpose, please find our contact info in the legal notice.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white pt-4 pb-4 border-top">
+        <div class="container">
+            <div class="row g-2 text-start mb-4">
+                <div class="col-3">
+                    <h6 class="fw-bold mb-3 text-uppercase" style="font-size: 0.7rem;">Products</h6>
+                    <ul class="list-unstyled text-muted footer-links" style="font-size: 0.65rem;">
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Prices
+                                drop</a></li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">New
+                                products</a></li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Best
+                                sales</a></li>
+                    </ul>
+                </div>
+                <div class="col-3">
+                    <h6 class="fw-bold mb-3 text-uppercase" style="font-size: 0.7rem;">Our Company</h6>
+                    <ul class="list-unstyled text-muted footer-links" style="font-size: 0.65rem;">
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Delivery</a>
+                        </li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Legal
+                                Notice</a></li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Terms and
+                                conditions</a></li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">About us</a>
+                        </li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Secure
+                                payment</a></li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Sitemap</a>
+                        </li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Stores</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-3">
+                    <h6 class="fw-bold mb-3 text-uppercase" style="font-size: 0.7rem;">Your Account</h6>
+                    <ul class="list-unstyled text-muted footer-links" style="font-size: 0.65rem;">
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Personal
+                                info</a></li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Orders</a>
+                        </li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Credit
+                                slips</a></li>
+                        <li class="mb-1"><a href="#" class="text-decoration-none text-muted hover-primary">Addresses</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-3">
+                    <h6 class="fw-bold mb-3 text-uppercase" style="font-size: 0.7rem;">Store Info</h6>
+                    <div class="text-muted" style="font-size: 0.65rem; word-break: break-word;">
+                        <p class="mb-1"><i class="bi bi-geo-alt me-1 text-primary"></i> My Store<br>123 Commerce
+                            St<br>New York, NY 10001</p>
+                        <p class="mb-1"><i class="bi bi-envelope me-1 text-primary"></i> <a
+                                href="mailto:support@mystore.com"
+                                class="text-decoration-none text-muted hover-primary">support@mystore.com</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-3 border-top small pb-2">
+                <a href="#" class="text-decoration-none" style="color: #429fb9;">© 2024 My Store. All rights
+                   reserved.</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">Your Cart</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto">
+                <div class="text-center text-muted mt-5">Your cart is empty.</div>
+            </div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between fw-bold mb-3 fs-5">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn btn-primary w-100 mb-2" onclick="checkoutCart()" style="background-color: #24b9d7; border-color: #24b9d7;">Checkout</button>
+                <button class="btn btn-outline-secondary w-100" data-bs-dismiss="offcanvas">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
